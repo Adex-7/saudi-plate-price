@@ -1,0 +1,44 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ---------- Private (never published) ----------
+private/
+scrape*.py
+*scraper*
+PLAN.md
+
+# ---------- Data (never published) ----------
+data/**
+!data/README.md
+!data/*/
+!data/*/.gitkeep
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.json.gz
+
+# ---------- Models ----------
+# Only the final model is committed, explicitly with: git add -f models/<file>.joblib
+models/*
+!models/.gitkeep
+!models/model_card.md
+
+# ---------- Streamlit ----------
+.streamlit/secrets.toml
