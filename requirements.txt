@@ -1,6 +1,6 @@
 pandas
 numpy
-scikit-learn
+scikit-learn==1.9.1  # the saved model only loads safely with the version it was trained with
 matplotlib
 seaborn
 jupyter

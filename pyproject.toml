@@ -1,3 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plate-price"
+version = "1.0.0"
+description = "Estimate the price of a Saudi licence plate from its letters and digits"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "scikit-learn==1.9.1", "joblib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

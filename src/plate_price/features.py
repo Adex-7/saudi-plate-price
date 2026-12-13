@@ -31,6 +31,10 @@ FEATURE_COLUMNS = [
     "digit_lock", "is_sequential", "letter_lock", "is_name", "is_word", "is_on_bid",
 ]
 
+# one column per letter position, in reading order (same as notebooks/04-Model.ipynb)
+LETTER_COLUMNS = ["letter_1", "letter_2", "letter_3"]
+MODEL_COLUMNS = FEATURE_COLUMNS + LETTER_COLUMNS
+
 
 def make_features(plate: Plate, on_bid: bool = False) -> dict:
     """Features for one plate, as {column: int}."""
@@ -50,6 +54,22 @@ def make_features(plate: Plate, on_bid: bool = False) -> dict:
         "is_word": int(letters in WORDS),
         "is_on_bid": int(on_bid),
     }
+
+
+def add_letter_columns(frame: pd.DataFrame, letters) -> pd.DataFrame:
+    """Copy of frame with one column per letter position (one-hot encoded inside the model)."""
+    frame = frame.copy()
+    letters = pd.Series(list(letters), index=frame.index)
+    for i, col in enumerate(LETTER_COLUMNS):
+        frame[col] = letters.str[i]
+    return frame
+
+
+def make_model_input(plates, on_bid: bool = False) -> pd.DataFrame:
+    """Model input for parsed plates: the engineered features plus the letter columns."""
+    plates = list(plates)
+    rows = pd.DataFrame([make_features(p, on_bid) for p in plates], columns=FEATURE_COLUMNS)
+    return add_letter_columns(rows, [p.letters for p in plates])
 
 
 def make_features_frame(letters, numbers, on_bid=None) -> pd.DataFrame:
