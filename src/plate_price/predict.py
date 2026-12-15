@@ -53,7 +53,7 @@ def _to_plate(plate: Union[str, Plate], number: Optional[Union[int, str]]) -> Pl
 
 
 def estimate(plate: Union[str, Plate], number: Optional[Union[int, str]] = None) -> dict:
-    """Price estimate with a range of +/- one CV RMSE (log scale).
+    """Price estimate with a likely range (+/- one CV RMSE, log scale) and a wide range (+/- two).
 
     `plate` is the whole plate ("ب د ر 2282"), or its letters when `number` is given.
     Raises InvalidPlate for text that is not a valid Saudi plate.
@@ -66,6 +66,8 @@ def estimate(plate: Union[str, Plate], number: Optional[Union[int, str]] = None)
         "price": 10 ** log_price,
         "low": 10 ** (log_price - spread),
         "high": 10 ** (log_price + spread),
+        "low_wide": 10 ** (log_price - 2 * spread),
+        "high_wide": 10 ** (log_price + 2 * spread),
         "letters": p.letters,
         "digits": p.digits,
     }

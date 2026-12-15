@@ -57,7 +57,7 @@ def test_input_forms_give_the_same_price():
 @needs_model
 def test_estimate_range_contains_price():
     e = estimate("ب د ر 2282")
-    assert e["low"] < e["price"] < e["high"]
+    assert e["low_wide"] < e["low"] < e["price"] < e["high"] < e["high_wide"]
     assert (e["letters"], e["digits"]) == ("بدر", "2282")
 
 
