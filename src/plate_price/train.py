@@ -71,12 +71,16 @@ def evaluate(X: pd.DataFrame, y: pd.Series) -> dict:
     cv_rmse = -cross_val_score(build_pipeline(), X_train, y_train, cv=cv,
                                scoring="neg_root_mean_squared_error", n_jobs=-1).mean()
     pred = build_pipeline().fit(X_train, y_train).predict(X_test)
+    abs_resid = np.abs(y_test - pred)
     return {
         "cv_rmse_log": float(cv_rmse),
         "test_rmse_log": float(root_mean_squared_error(y_test, pred)),
         "test_r2_log": float(r2_score(y_test, pred)),
         "test_median_abs_error_sar": float(median_absolute_error(10 ** y_test, 10 ** pred)),
         "test_median_pct_error": float(np.median(100 * np.abs(10 ** (pred - y_test) - 1))),
+        # share of test plates inside the ranges the app shows (+/- 1 and 2 CV RMSE on the log scale)
+        "range_coverage_1x": float(np.mean(abs_resid <= cv_rmse)),
+        "range_coverage_2x": float(np.mean(abs_resid <= 2 * cv_rmse)),
         "train_rows": len(y_train),
         "test_rows": len(y_test),
     }

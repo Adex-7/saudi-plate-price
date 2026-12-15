@@ -70,9 +70,14 @@ Test set: a 20% hold-out (1,249 plates) that was not used for training or tuning
 - On Source B plates it is much better (0.57 vs 0.40).
 - Rare plates are no longer badly underpriced: a plate with four identical digits was estimated at about 18,000 SAR by the first model and about 43,000 SAR by the final model. Plates like this in the data have a median price of 34,000 SAR.
 
-**The range shown with an estimate:**
-- It is ±1 CV RMSE on the log scale: about ×0.47 to ×2.1 of the estimate.
-- About three out of four test plates fell inside it (75%).
+**The ranges shown with an estimate** (the app draws them as one bar, darkest at the estimate):
+
+| Range | Width (log scale) | About | Test plates inside |
+|---|---|---|---|
+| Most likely | ±1 CV RMSE | ×0.47 to ×2.1 of the estimate | 75% |
+| Possible | ±2 CV RMSE | ×0.22 to ×4.5 of the estimate | 96% |
+
+`python -m plate_price.train` measures both shares and saves them with the model.
 
 ## Limitations
 - **Noisy prices.** Asking prices are what sellers hope for, not sale prices. Plates with identical features often differ in price by about 2×, which limits any model built on this data.

@@ -5,5 +5,5 @@ matplotlib
 seaborn
 jupyter
 joblib
-streamlit
+streamlit==1.68.0  # the app's styling targets this version
 pytest
