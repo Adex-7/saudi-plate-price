@@ -7,6 +7,7 @@ Run from the project root:
 
 from __future__ import annotations
 
+import base64
 import html
 import sys
 from pathlib import Path
@@ -22,9 +23,11 @@ from plate_price.features import make_features  # noqa: E402
 from plate_price.plate import LATIN_TO_ARABIC, PLATE_LETTERS, InvalidPlate, normalize_digits, parse_plate  # noqa: E402
 from plate_price.predict import estimate, load_model  # noqa: E402
 
-# ---- brand (placeholders until the final name and logo are ready) --------------------------------
-APP_NAME = {"ar": "سعر اللوحة", "en": "Plate Price"}
-LOGO_TEXT = "ل"  # shown in the gold logo tile; replace with an image later
+# ---- brand ----------------------------------------------------------------------------------------
+APP_NAME = {"ar": "ثمن", "en": "Thaman"}
+LOGO = Path(__file__).resolve().parent / "assets" / "logo.png"
+# inline the logo so it shows inside the HTML header (a local path would not load in the browser)
+LOGO_SRC = "data:image/png;base64," + base64.b64encode(LOGO.read_bytes()).decode()
 REPO_URL = "https://github.com/Adex-7/saudi-plate-price"
 
 ARABIC_TO_LATIN = {ar: en for en, ar in LATIN_TO_ARABIC.items()}
@@ -147,8 +150,8 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* header */
 .brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 52px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
-        display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; flex: none; }
+.logo { width: 56px; height: 56px; border-radius: 14px; flex: none; display: block;
+        box-shadow: 0 0 0 1px var(--border); }
 .brand-name { font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: var(--text); }
 .brand-tag { color: var(--muted); font-size: .95rem; }
 .intro { color: var(--muted); margin: 6px 0 4px; }
@@ -395,7 +398,7 @@ def result_html(plate, t: dict) -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Saudi Plate Price", page_icon="🚗", layout="centered")
+    st.set_page_config(page_title="Thaman | ثمن", page_icon=str(LOGO), layout="centered")
 
     head_brand, head_controls = st.columns([0.6, 0.4], vertical_alignment="center")
     # two toggles side by side; in Arabic the RTL layout puts the language toggle on the outer edge
@@ -413,7 +416,7 @@ def main() -> None:
     st.html(theme_css(mode, code))
 
     with head_brand:
-        st.markdown(f'<div class="brand"><div class="logo">{LOGO_TEXT}</div><div>'
+        st.markdown(f'<div class="brand"><img class="logo" src="{LOGO_SRC}" alt="{APP_NAME[code]}"><div>'
                     f'<div class="brand-name">{APP_NAME[code]}</div><div class="brand-tag">{t["tagline"]}</div>'
                     f'</div></div><div class="intro">{t["intro"]}</div>', unsafe_allow_html=True)
 

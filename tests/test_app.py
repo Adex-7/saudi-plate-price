@@ -89,3 +89,9 @@ def test_heat_bar_and_range_legend():
     text = page(run_app("2282", lang="English"))
     assert 'class="heat"' in text and "Most likely" in text and "Possible" in text
     assert "75%" in text and "96%" in text
+
+
+@pytest.mark.parametrize("lang, name", [("العربية", "ثمن"), ("English", "Thaman")])
+def test_brand_name_and_logo(lang, name):
+    text = page(run_app(lang=lang))
+    assert f'alt="{name}"' in text and "data:image/png;base64," in text
