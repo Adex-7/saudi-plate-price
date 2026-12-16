@@ -47,13 +47,13 @@ Estimates from the final model (asking prices, rounded the way the app shows the
 | `ن ص ر 2282` | a word, repeated digits, first digit = last | 10,000 SAR | 4,800 – 21,500 |
 | `ن ص ر 7777` | four identical digits | 41,500 SAR | 19,500 – 88,500 |
 | `ح س ن 505` | a name and a tribe number | 44,500 SAR | 21,000 – 95,000 |
-| `ا ا ا 1` | a single digit and three identical letters | 146,000 SAR | 69,000 – 311,000 |
 
-Rare plates like the last one have few examples in the data, so their estimates are the least certain.
+Rare, premium plates (single digits, famous combinations) have few examples in the data, so the model
+underestimates them; their real prices can be far higher.
 
 ## Why
 
-Plates such as `ا ا ا 1` or `ن ص ر 7777` can sell for tens or hundreds of thousands of riyals, while most
+Plates such as `ا ا ا 1` or `ن ص ر 7777` can sell for hundreds of thousands or even millions of riyals, while most
 plates are listed for a few thousand. Plate prices depend on patterns that people value: few digits, repeated
 digits, matching letters, years, names. There is no public guide to what a plate is worth.
 
