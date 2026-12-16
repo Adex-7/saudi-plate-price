@@ -105,8 +105,8 @@ TEXT = {
         "about": "About the model",
         "about_body": ("A gradient-boosting model trained on {n:,} plate listings. It uses only the plate itself: "
                        "number of digits, repeated digits and letters, patterns such as years, tribe numbers, names "
-                       "and words, and the letters themselves.<br><br>On plates it had not seen, the typical error "
-                       "was about {err:.0f}% (R² {r2:.2f} on log price). Listing prices are asking prices, so even "
+                       "and words, and the letters themselves.<br><br>On plates it had not seen, the median error "
+                       "was about {err:,.0f} SAR (R² {r2:.2f} on log price). Listing prices are asking prices, so even "
                        "plates that look alike are often listed at very different prices.<br><br>"
                        '<a href="{repo}" target="_blank" rel="noopener">Code and model card on GitHub</a>'),
         "errors": {
@@ -148,8 +148,8 @@ TEXT = {
         "about": "عن النموذج",
         "about_body": ("نموذج Gradient Boosting تم تدريبه على {n:,} إعلان لوحة. يعتمد على اللوحة نفسها فقط: "
                        "عدد الأرقام، والأرقام والحروف المكررة، وأنماط مثل السنوات وأرقام القبائل والأسماء "
-                       "والكلمات، والحروف نفسها.<br><br>على لوحات لم يرها النموذج كان الخطأ المعتاد حوالي "
-                       "{err:.0f}٪ (R² = {r2:.2f} على لوغاريتم السعر). الأسعار في الإعلانات هي أسعار يطلبها البائع، "
+                       "والكلمات، والحروف نفسها.<br><br>على لوحات لم يرها النموذج كان الخطأ الوسيط حوالي "
+                       "{err:,.0f} ريال (R² = {r2:.2f} على لوغاريتم السعر). الأسعار في الإعلانات هي أسعار يطلبها البائع، "
                        "لذلك قد تُعرض لوحات متشابهة بأسعار مختلفة جدًا.<br><br>"
                        '<a href="{repo}" target="_blank" rel="noopener">الكود وبطاقة النموذج على GitHub</a>'),
         "errors": {
@@ -552,7 +552,7 @@ def main() -> None:
         # the boxes sit like the letters on the plate: letter 1 on the right. In Arabic the RTL layout already
         # puts the first column on the right; in English the columns run left to right, so fill them mirrored
         order = [0, 1, 2] if code == "ar" else [2, 1, 0]
-        defaults = ["ب", "د", "ر"]
+        defaults = ["ن", "ص", "ر"]  # نصر
         letters = [""] * 3
         letter_row = st.container(key="letters")
         for col, i in zip(letter_row.columns(3), order):
@@ -593,7 +593,7 @@ def main() -> None:
 
     bundle = load_model()
     m = bundle["metrics"]
-    about = t["about_body"].format(n=bundle["n_plates"], err=m["test_median_pct_error"], r2=m["test_r2_log"],
+    about = t["about_body"].format(n=bundle["n_plates"], err=m["test_median_abs_error_sar"], r2=m["test_r2_log"],
                                    repo=REPO_URL)
     st.markdown(f'<div class="disclaimer">{t["disclaimer"]}</div>'
                 f'<details class="about"><summary>{t["about"]}</summary><div>{about}</div></details>'

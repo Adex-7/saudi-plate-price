@@ -5,7 +5,7 @@ The model estimates the asking price (SAR) of a Saudi private car plate from its
 The estimate comes with a range.
 
 The app and `plate_price.predict` call it like this:
-- `predict("ب د ر 2282")` returns the price.
+- `predict("ن ص ر 2282")` returns the price.
 - `estimate(...)` returns the price plus a low/high range.
 
 **Intended use:** a rough, educational estimate for people curious about a plate's value.
@@ -33,17 +33,17 @@ The app and `plate_price.predict` call it like this:
 - `is_on_bid` (always 0 when estimating, so estimates are fixed asking prices)
 
 ## Data
-- **Source:** publicly available listings from Saudi online marketplaces, collected in December 2026.
-- **Size:** 6,245 unique plates from two sources:
-  - Source A: 1,643 plates, asking prices and bids
-  - Source B: 4,602 plates, fixed asking prices only
+- **Source:** publicly available listings from Saudi online marketplaces, scraped with Playwright in December 2026.
+- **Size:** 6,245 unique plates after cleaning, from two sources:
+  - Source A: asking prices and bids
+  - Source B: fixed asking prices only
   - A plate listed in both sources is kept once, with its Source B fixed price.
 - **Cleaning** (`notebooks/01-cleaning.ipynb`):
   - non-plate listings removed
   - duplicates removed
   - wrong prices fixed or dropped
   - outliers reviewed per source and plate length
-- **Not published:** the dataset contains personal information from the listings (seller names, contacts), and use of one source is permitted only without publishing its data. Only aggregate charts and this model are public.
+- **Not published:** the dataset contains personal information from the listings (seller names, contacts), and the terms of the sources do not allow publishing their data. Only aggregate charts and this model are public.
 - **Listing dates:** most listings are from 2024-2026. Some go back to 2020, so their prices may be out of date.
 
 ## Performance
@@ -55,7 +55,6 @@ Test set: a 20% hold-out (1,249 plates) that was not used for training or tuning
 | Test RMSE, log10 | 0.309 |
 | Test R² (log price) | 0.59 |
 | Test median absolute error | 5,682 SAR |
-| Test median error in % | 40% |
 | Median-price baseline, R² | 0.00 |
 
 **Comparison with the first model** (R² on log price, on the same fixed 20% test sets of each source. The final-model rows come from the last cell of `notebooks/04-Model.ipynb`; the first-model row comes from its earlier version, merged in PR #18):
@@ -70,7 +69,7 @@ Test set: a 20% hold-out (1,249 plates) that was not used for training or tuning
 - On Source B plates it is much better (0.57 vs 0.40).
 - Rare plates are no longer badly underpriced: a plate with four identical digits was estimated at about 18,000 SAR by the first model and about 43,000 SAR by the final model. Plates like this in the data have a median price of 34,000 SAR.
 
-**The ranges shown with an estimate** (the app draws them as one bar, darkest at the estimate):
+**The ranges shown with an estimate** (the app draws "most likely" as a thick bar and "possible" as a thin line around it):
 
 | Range | Width (log scale) | About | Test plates inside |
 |---|---|---|---|
