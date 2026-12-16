@@ -41,6 +41,17 @@ THEMES = {
         "accent-soft": "#f3ead2", "accent-text": "#7d5d0c", "warn-bg": "#f9ecd0", "warn-text": "#6a4700",
         "error-bg": "#fbe3df", "error-text": "#8a1f12",
         "shadow": "0 1px 2px rgba(26,24,20,.06), 0 4px 16px rgba(26,24,20,.05)",
+        # hero: cream & gold in light mode
+        "hero-bg": ("radial-gradient(90% 130% at 100% 0%, rgba(214,169,46,.22), transparent 60%), "
+                    "radial-gradient(60% 90% at 0% 100%, rgba(214,169,46,.10), transparent 60%), "
+                    "linear-gradient(135deg, #fffdf8 0%, #f4ecd7 100%)"),
+        "hero-border": "rgba(143,107,16,.26)", "hero-text": "#1a1814", "hero-sub": "#4a4337",
+        "hero-eyebrow": "#8f6b10", "hero-deco": "rgba(143,107,16,.13)",
+        "hero-name": "linear-gradient(180deg, #c3921f 0%, #8f6b10 60%, #6b500a 100%)",
+        "hero-step-bg": "rgba(255,255,255,.75)", "hero-step-border": "rgba(143,107,16,.24)", "hero-step-text": "#4a4337",
+        "hero-num-bg": "#8f6b10", "hero-num-text": "#ffffff",
+        "hero-shadow": "0 1px 2px rgba(26,24,20,.05), 0 14px 34px -16px rgba(120,90,20,.35)",
+        "hero-logo-ring": "0 0 0 1px rgba(143,107,16,.35), 0 10px 22px -6px rgba(26,24,20,.35)",
     },
     "dark": {
         "bg": "#0c0c0b", "surface": "#161513", "surface-2": "#1e1d1a", "border": "#2e2c27",
@@ -48,13 +59,29 @@ THEMES = {
         "accent-soft": "#3a3017", "accent-text": "#e7bd4f", "warn-bg": "#3a2c12", "warn-text": "#f1d58e",
         "error-bg": "#3d1a14", "error-text": "#f4b3a6",
         "shadow": "0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35)",
+        # hero: black & gold in dark mode, like the logo
+        "hero-bg": ("radial-gradient(90% 130% at 100% 0%, rgba(214,169,46,.24), transparent 60%), "
+                    "radial-gradient(60% 90% at 0% 100%, rgba(214,169,46,.10), transparent 60%), "
+                    "linear-gradient(135deg, #1b1914 0%, #0b0b0a 100%)"),
+        "hero-border": "rgba(214,169,46,.38)", "hero-text": "#f1ede4", "hero-sub": "#ece5d6",
+        "hero-eyebrow": "#d6a92e", "hero-deco": "rgba(214,169,46,.16)",
+        "hero-name": "linear-gradient(180deg, #f7df96 0%, #d6a92e 55%, #a67c16 100%)",
+        "hero-step-bg": "rgba(255,255,255,.05)", "hero-step-border": "rgba(214,169,46,.28)", "hero-step-text": "#ddd5c4",
+        "hero-num-bg": "#d6a92e", "hero-num-text": "#171204",
+        "hero-shadow": "0 1px 2px rgba(0,0,0,.2), 0 18px 40px -14px rgba(0,0,0,.5)",
+        "hero-logo-ring": "0 0 0 1px rgba(214,169,46,.45), 0 12px 28px rgba(0,0,0,.55)",
     },
 }
+
+# theme toggle: "auto" (the default) follows the visitor's system setting
+THEME_ICONS = {"auto": ":material/brightness_auto:", "light": ":material/light_mode:", "dark": ":material/dark_mode:"}
 
 TEXT = {
     "en": {
         "tagline": "Saudi plate price estimator",
-        "intro": "Pick the letters, type the numbers, then tap Estimate.",
+        "steps": ["Pick the letters", "Type the numbers", "Get the estimate"],
+        "card_in": "Your plate",
+        "card_out": "Result",
         "go": "Estimate price",
         "letters": "Letters",
         # letter 1 is the right-most letter on the plate (Arabic reading order); the Latin row is mirrored
@@ -65,7 +92,8 @@ TEXT = {
         "enter_digits": "Enter the plate numbers to see an estimate.",
         "estimate": "Estimated price",
         "range": "Price range",
-        "range_note": "The darker the bar, the more likely the price. Share of similar plates (test set) in each range:",
+        "range_note": ("The thick bar is the most likely range; the thin line is possible but less likely. "
+                       "Share of similar plates (test set) in each range:"),
         "likely": "Most likely",
         "possible": "Possible",
         "range_fmt": "{low} – {high} {sar}",
@@ -95,7 +123,9 @@ TEXT = {
     },
     "ar": {
         "tagline": "تقدير سعر اللوحة السعودية",
-        "intro": "اختر الحروف واكتب الأرقام، ثم اضغط «قدّر السعر».",
+        "steps": ["اختر الحروف", "اكتب الأرقام", "احصل على التقدير"],
+        "card_in": "لوحتك",
+        "card_out": "النتيجة",
         "go": "قدّر السعر",
         "letters": "الحروف",
         "letter_n": ["الحرف الأول", "الحرف الثاني", "الحرف الثالث"],
@@ -105,7 +135,8 @@ TEXT = {
         "enter_digits": "أدخل أرقام اللوحة لعرض التقدير.",
         "estimate": "السعر التقديري",
         "range": "نطاق السعر",
-        "range_note": "كلما كان الشريط أغمق كان السعر أرجح. نسبة اللوحات المشابهة (في بيانات الاختبار) ضمن كل نطاق:",
+        "range_note": ("الشريط العريض هو النطاق الأرجح، والخط الرفيع ممكن لكنه أقل احتمالًا. "
+                       "نسبة اللوحات المشابهة (في بيانات الاختبار) ضمن كل نطاق:"),
         "likely": "الأرجح",
         "possible": "ممكن",
         "range_fmt": "من {low} إلى {high} {sar}",
@@ -144,17 +175,43 @@ html, body, .stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp 
 .stApp { background: var(--bg); color: var(--text); }
 header[data-testid="stHeader"] { background: transparent; }
 [data-testid="stToolbar"] button, [data-testid="stToolbar"] a, [data-testid="stToolbar"] span { color: var(--muted) !important; }
-.block-container { max-width: 1000px; padding-top: 3.5rem; padding-bottom: 3rem; }
-.stApp p, .stApp label, [data-testid="stWidgetLabel"] p { color: var(--text); }
-[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipHoverTarget"] svg { stroke: var(--muted); color: var(--muted); }
+.block-container { max-width: 1040px; padding-top: 3rem; padding-bottom: 3rem; }
+.stApp p, .stApp label { color: var(--text); }
+[data-testid="stWidgetLabel"] p { color: var(--muted); font-size: .88rem; font-weight: 500; }
+/* the "?" help icon: Streamlit's own faint grey is hard to see, so use the gold accent */
+.stApp [data-testid="stTooltipIcon"] svg { stroke: var(--accent-text) !important; color: var(--accent-text) !important;
+  opacity: 1 !important; width: 18px; height: 18px; }
+/* hide Streamlit's menu (the three dots) and the Deploy button: the app has its own theme toggle */
+[data-testid="stMainMenu"], [data-testid="stAppDeployButton"] { display: none !important; }
 
-/* header */
-.brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 56px; height: 56px; border-radius: 14px; flex: none; display: block;
-        box-shadow: 0 0 0 1px var(--border); }
-.brand-name { font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: var(--text); }
-.brand-tag { color: var(--muted); font-size: .95rem; }
-.intro { color: var(--muted); margin: 6px 0 4px; }
+/* hero: cream & gold in light mode, black & gold in dark mode */
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 26px; margin: 8px 0 22px;
+  padding: 30px 34px; border-radius: 24px; color: var(--hero-text); border: 1px solid var(--hero-border);
+  background: var(--hero-bg); box-shadow: var(--hero-shadow); }
+/* a faint plate outline in the corner, echoing the logo */
+.hero::after { content: ""; position: absolute; inset-inline-end: -60px; bottom: -70px; width: 300px; height: 190px;
+  border: 2px solid var(--hero-deco); border-radius: 30px; transform: rotate(-10deg); pointer-events: none;
+  background: linear-gradient(var(--hero-deco), var(--hero-deco)) center / 100% 2px no-repeat; }
+.hero-logo { position: relative; z-index: 1; width: 108px; height: 108px; border-radius: 22px; flex: none; display: block;
+  box-shadow: var(--hero-logo-ring); }
+.hero-text { position: relative; z-index: 1; min-width: 0; }
+.hero-eyebrow { color: var(--hero-eyebrow); font-size: .9rem; font-weight: 600; }
+.hero-eyebrow.latin { font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; }
+.hero-name { font-size: clamp(2.5rem, 7vw, 3.5rem); font-weight: 700; line-height: 1.2; margin: 0 0 2px;
+  background: var(--hero-name);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.hero-tag { font-size: clamp(1.02rem, 2.6vw, 1.22rem); font-weight: 500; color: var(--hero-sub); }
+.hero-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hero-step { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; padding-inline-start: 5px;
+  border-radius: 999px; background: var(--hero-step-bg); border: 1px solid var(--hero-step-border);
+  color: var(--hero-step-text); font-size: .86rem; font-weight: 500; }
+.hero-step b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--hero-num-bg); color: var(--hero-num-text); font-size: .76rem; font-weight: 700; }
+@media (max-width: 640px) {
+  .hero { padding: 22px 20px; gap: 16px; border-radius: 20px; }
+  .hero-logo { width: 74px; height: 74px; border-radius: 16px; }
+  .hero-step { font-size: .8rem; }
+}
 
 /* segmented toggles: keep the pill shape in both directions */
 [data-testid="stButtonGroup"] { direction: ltr; justify-content: flex-end; }
@@ -172,9 +229,16 @@ header[data-testid="stHeader"] { background: transparent; }
 .st-key-controls [data-testid="stColumn"]:last-child { flex: 0 0 auto !important; }
 
 /* cards: the keyed containers */
-.st-key-inputs, .st-key-result { background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 18px 18px 16px; box-shadow: var(--shadow); }
-.section-label { font-size: .82rem; font-weight: 600; color: var(--muted); margin: 2px 0 2px; letter-spacing: .02em; }
+.st-key-inputs, .st-key-result { border: 1px solid var(--border); border-radius: 20px; padding: 22px 22px 18px;
+  box-shadow: var(--shadow);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) top / 100% 3px no-repeat, var(--surface); }
+.card-head { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.card-head .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: .92rem; }
+.card-head .title { font-size: 1.25rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+.section-label { font-size: .74rem; font-weight: 600; color: var(--muted); margin: 2px 0 2px; letter-spacing: .1em;
+  text-transform: uppercase; }
+.st-key-digits input { font-size: 1.2rem !important; font-weight: 600; letter-spacing: .12em; }
 
 /* inputs (Streamlit 1.68 builds these with React Aria) */
 .stSelectbox .react-aria-ComboBox > div, .stTextInput .react-aria-TextField > div {
@@ -196,19 +260,20 @@ header[data-testid="stHeader"] { background: transparent; }
 [data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > script) { display: none; }
 
 /* primary button */
-[data-testid="stBaseButton-primary"] { background: var(--accent) !important; border-color: var(--accent) !important;
-  color: var(--on-accent) !important; font-weight: 600; min-height: 44px; border-radius: 10px; margin-top: 4px; }
-[data-testid="stBaseButton-primary"] p { color: inherit !important; font-weight: 600; }
+[data-testid="stBaseButton-primary"] { border-color: var(--accent) !important; color: var(--on-accent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff 18%), var(--accent)) !important;
+  box-shadow: 0 8px 18px -10px var(--accent); font-weight: 600; min-height: 48px; border-radius: 12px; margin-top: 6px; }
+[data-testid="stBaseButton-primary"] p { color: inherit !important; font-weight: 700; font-size: 1.02rem; }
 [data-testid="stBaseButton-primary"]:hover { filter: brightness(1.08); }
 
 /* chips */
-.chips-wrap { margin-top: 10px; padding-bottom: 8px; }
+.chips-wrap { margin-top: 14px; padding-top: 14px; padding-bottom: 6px; border-top: 1px solid var(--border); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chip { background: var(--accent-soft); color: var(--accent-text); border-radius: 999px; padding: 3px 11px;
         font-size: .8rem; font-weight: 600; }
 
 /* plate (always white, like a real plate) */
-.plate { display: flex; align-items: stretch; margin: 4px auto 16px; width: min(100%, 360px); background: #fff;
+.plate { display: flex; align-items: stretch; margin: 6px auto 18px; width: min(100%, 380px); background: #fff;
          color: #111; border: 3px solid #111; border-radius: 10px; overflow: hidden; direction: ltr;
          box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .plate-half { flex: 1; text-align: center; }
@@ -219,54 +284,79 @@ header[data-testid="stHeader"] { background: transparent; }
 .plate-empty { color: #b9b4a8; }
 
 /* result */
-.price-label { color: var(--muted); font-size: .85rem; }
-.price { font-size: clamp(2.1rem, 8vw, 2.9rem); font-weight: 700; line-height: 1.15; color: var(--accent-text);
-         margin: 2px 0 10px; }
-.range-label { color: var(--muted); font-size: .85rem; margin-bottom: 6px; }
-/* heat bar: spans +/- 2 spreads; color strength follows a bell curve, darkest at the estimate */
-.heat { position: relative; height: 14px; border-radius: 999px; margin: 10px 0 4px; direction: ltr;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--accent) 12%, var(--accent-soft)) 0%,
-    color-mix(in srgb, var(--accent) 32%, var(--accent-soft)) 12.5%,
-    color-mix(in srgb, var(--accent) 60%, var(--accent-soft)) 25%,
-    color-mix(in srgb, var(--accent) 88%, var(--accent-soft)) 37.5%,
-    var(--accent) 50%,
-    color-mix(in srgb, var(--accent) 88%, var(--accent-soft)) 62.5%,
-    color-mix(in srgb, var(--accent) 60%, var(--accent-soft)) 75%,
-    color-mix(in srgb, var(--accent) 32%, var(--accent-soft)) 87.5%,
-    color-mix(in srgb, var(--accent) 12%, var(--accent-soft)) 100%); }
-.heat .tick { position: absolute; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: var(--text);
-  opacity: .55; transform: translateX(-50%); }
-.heat .dot { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; transform: translate(-50%, -50%);
-              border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
+.price-box { text-align: center; padding: 16px 14px 14px; margin: 0 0 18px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--accent-soft), transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.price-label { color: var(--muted); font-size: .9rem; font-weight: 500; }
+.price { font-size: clamp(2.5rem, 9vw, 3.4rem); font-weight: 700; line-height: 1.15; color: var(--accent-text);
+         margin: 4px 0 0; }
+.price .cur { font-size: .42em; font-weight: 600; color: var(--muted); margin-inline-start: 6px; }
+.range-label { color: var(--text); font-size: .98rem; font-weight: 600; margin-bottom: 6px; }
+/* range bar: spans +/- 2 spreads. The tails (possible) are a thin pale line that fades out at the ends;
+   the middle half (most likely, +/- 1 spread) is a thick solid gold bar, darkest at the estimate */
+.heat { position: relative; height: 24px; margin: 12px 0 2px; direction: ltr; }
+.heat::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; transform: translateY(-50%);
+  border-radius: 999px; background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 30%, var(--accent-soft)) 22%,
+    color-mix(in srgb, var(--accent) 30%, var(--accent-soft)) 78%,
+    transparent 100%); }
+.heat .core { position: absolute; left: 25%; width: 50%; top: 0; bottom: 0; border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 72%, var(--surface)), var(--accent) 50%,
+    color-mix(in srgb, var(--accent) 72%, var(--surface)));
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
+.heat .dot { position: absolute; top: 50%; left: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 3px var(--accent-text); }
+.heat-caps { display: grid; grid-template-columns: 1fr 2fr 1fr; direction: ltr; text-align: center; font-size: .76rem;
+  color: var(--muted); margin-bottom: 4px; }
+.heat-caps .mid { color: var(--accent-text); font-weight: 700; }
 .range-note { color: var(--muted); font-size: .8rem; margin: 10px 0 6px; }
 .legend { display: grid; grid-template-columns: auto auto 1fr auto; gap: 6px 10px; align-items: center; }
 .legend .sw { width: 22px; height: 10px; border-radius: 999px; }
-.legend .sw-likely { background: color-mix(in srgb, var(--accent) 75%, var(--accent-soft)); }
-.legend .sw-possible { background: color-mix(in srgb, var(--accent) 22%, var(--accent-soft)); }
+.legend .sw-likely { background: var(--accent); height: 12px; }
+.legend .sw-possible { background: color-mix(in srgb, var(--accent) 30%, var(--accent-soft)); height: 5px; }
 .legend .name { color: var(--muted); font-size: .85rem; }
 .legend .val { font-weight: 600; font-size: .95rem; }
 .legend .pct { color: var(--muted); font-size: .85rem; text-align: end; }
 
 /* messages */
 .msg { border-radius: 10px; padding: 10px 12px; font-size: .9rem; margin-top: 12px; }
-.msg-info { background: var(--surface-2); color: var(--muted); }
+.msg-info { background: transparent; border: 1.5px dashed var(--border); color: var(--muted); text-align: center;
+  padding: 22px 16px; font-size: .95rem; }
 .msg-warn { background: var(--warn-bg); color: var(--warn-text); }
 .msg-error { background: var(--error-bg); color: var(--error-text); }
 
 /* footer */
-.disclaimer { color: var(--muted); font-size: .8rem; margin-top: 14px; }
-details.about { margin-top: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-                padding: 10px 14px; color: var(--text); }
+.disclaimer { color: var(--muted); font-size: .82rem; margin-top: 24px; line-height: 1.7; }
+details.about { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+                padding: 12px 16px; color: var(--text); }
+.foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 26px; color: var(--muted);
+  font-size: .82rem; }
+.foot img { width: 22px; height: 22px; border-radius: 6px; }
 details.about summary { cursor: pointer; font-weight: 600; }
 details.about div { color: var(--muted); font-size: .9rem; margin-top: 8px; line-height: 1.7; }
 details.about a { color: var(--accent-text); }
 """
 
-# Phones open the number pad only when the input has inputmode="numeric"; Streamlit has no option for it, so
-# this fixed script adds the attributes and re-adds them whenever Streamlit redraws the box.
-KEYPAD_JS = """
+# 1) Browsers (Chrome on phones especially) machine-translate the page because Streamlit always marks it as
+#    English; that garbles the app's own Arabic/English text. Mark the page as "do not translate" and set its
+#    language to the one picked in the toggle.
+# 2) Phones open the number pad only when the input has inputmode="numeric"; Streamlit has no option for it, so
+#    the script adds the attributes and re-adds them whenever Streamlit redraws the box.
+PAGE_JS = """
 <script>
+(() => {
+  const root = document.documentElement;
+  root.setAttribute('lang', '__LANG__');
+  root.setAttribute('translate', 'no');
+  root.classList.add('notranslate');
+  if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+    const meta = document.createElement('meta');
+    meta.name = 'google';
+    meta.content = 'notranslate';
+    document.head.appendChild(meta);
+  }
+})();
 (() => {
   const apply = () => {
     const box = document.querySelector('.st-key-digits input');
@@ -289,13 +379,23 @@ RTL_CSS = """
 .stApp, .stMarkdown, [data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] { direction: rtl; text-align: right; }
 .plate, .plate * { text-align: center; }
 .stApp input { direction: ltr; text-align: left; }  /* digits read left to right and stay clear of the 4/4 counter */
+.section-label { letter-spacing: 0; font-size: .84rem; }  /* letter spacing breaks up joined Arabic letters */
 """
 
 
+def theme_vars(mode: str) -> str:
+    return "".join(f"--{k}: {v};" for k, v in THEMES[mode].items()) + f"color-scheme: {mode};"
+
+
 def theme_css(mode: str, code: str) -> str:
-    variables = "".join(f"--{k}: {v};" for k, v in THEMES[mode].items())
+    """mode "auto" follows the visitor's system setting in the browser itself (no reload or rerun needed);
+    dark is the fallback when the browser does not report a preference."""
+    if mode == "auto":
+        root = f":root {{ {theme_vars('dark')} }} @media (prefers-color-scheme: light) {{ :root {{ {theme_vars('light')} }} }}"
+    else:
+        root = f":root {{ {theme_vars(mode)} }}"
     rtl = RTL_CSS if code == "ar" else ""
-    return f"<style>:root {{ {variables} color-scheme: {mode}; }}{BASE_CSS}{rtl}</style>"
+    return f"<style>{root}{BASE_CSS}{rtl}</style>"
 
 
 def round_price(price: float) -> int:
@@ -305,7 +405,27 @@ def round_price(price: float) -> int:
 
 
 def money(value: float, t: dict) -> str:
-    return f"{round_price(value):,} {t['sar']}"
+    return f'{round_price(value):,}<span class="cur">{t["sar"]}</span>'
+
+
+def local_digits(n: int, code: str) -> str:
+    return str(n).translate(ARABIC_DIGITS) if code == "ar" else str(n)
+
+
+def hero_html(code: str, t: dict) -> str:
+    """Big black & gold header: logo, name, tagline and the three steps."""
+    other = "en" if code == "ar" else "ar"
+    eyebrow_class = "hero-eyebrow latin" if other == "en" else "hero-eyebrow"
+    steps = "".join(f'<span class="hero-step"><b>{local_digits(i, code)}</b>{s}</span>'
+                    for i, s in enumerate(t["steps"], start=1))
+    return (f'<div class="hero"><img class="hero-logo" src="{LOGO_SRC}" alt="{APP_NAME[code]}">'
+            f'<div class="hero-text"><div class="{eyebrow_class}">{APP_NAME[other]}</div>'
+            f'<div class="hero-name">{APP_NAME[code]}</div><div class="hero-tag">{t["tagline"]}</div>'
+            f'<div class="hero-steps">{steps}</div></div></div>')
+
+
+def card_head(n: int, title: str, code: str) -> str:
+    return f'<div class="card-head"><span class="num">{local_digits(n, code)}</span><span class="title">{title}</span></div>'
 
 
 def is_rare(plate) -> bool:
@@ -379,11 +499,13 @@ def result_html(plate, t: dict) -> str:
         return f"{share * 100:.0f}{'٪' if t is TEXT['ar'] else '%'}"
 
     # the bar spans +/- 2 spreads, so the "most likely" range (+/- 1) sits between 25% and 75%
-    out = (f'<div class="price-label">{t["estimate"]}</div><div class="price">{money(e["price"], t)}</div>'
+    out = (f'<div class="price-box"><div class="price-label">{t["estimate"]}</div>'
+           f'<div class="price">{money(e["price"], t)}</div></div>'
            f'<div class="range-label">{t["range"]}</div>'
            '<div class="heat" role="img" aria-label="price range">'
-           '<div class="tick" style="left:25%"></div><div class="tick" style="left:75%"></div>'
-           '<div class="dot"></div></div>'
+           '<div class="core"></div><div class="dot"></div></div>'
+           f'<div class="heat-caps"><span>{t["possible"]}</span><span class="mid">{t["likely"]}</span>'
+           f'<span>{t["possible"]}</span></div>'
            f'<div class="range-note">{t["range_note"]}</div>'
            '<div class="legend">'
            f'<span class="sw sw-likely"></span><span class="name">{t["likely"]}</span>'
@@ -400,29 +522,28 @@ def result_html(plate, t: dict) -> str:
 def main() -> None:
     st.set_page_config(page_title="Thaman | ثمن", page_icon=str(LOGO), layout="centered")
 
-    head_brand, head_controls = st.columns([0.6, 0.4], vertical_alignment="center")
+    # top bar: only the toggles, on the far end; the brand gets its own hero below
+    _, head_controls = st.columns([0.6, 0.4], vertical_alignment="center")
     # two toggles side by side; in Arabic the RTL layout puts the language toggle on the outer edge
     with head_controls, st.container(key="controls"):
         lang_col, theme_col = st.columns([0.7, 0.3], gap="small")
     with lang_col:
-        lang = st.segmented_control("Language / اللغة", ["العربية", "English"], default="العربية",
+        # required: one option always stays selected (tapping the selected one does not untick it)
+        lang = st.segmented_control("Language / اللغة", ["العربية", "English"], default="العربية", required=True,
                                     key="lang", label_visibility="collapsed") or "العربية"
     with theme_col:
-        mode = st.segmented_control("Theme", ["light", "dark"], default="light", key="theme",
-                                    format_func=lambda m: ":material/light_mode:" if m == "light"
-                                    else ":material/dark_mode:", label_visibility="collapsed") or "light"
+        mode = st.segmented_control("Theme", list(THEME_ICONS), default="auto", required=True, key="theme",
+                                    format_func=THEME_ICONS.get, label_visibility="collapsed") or "auto"
     code = "ar" if lang == "العربية" else "en"
     t = TEXT[code]
     st.html(theme_css(mode, code))
 
-    with head_brand:
-        st.markdown(f'<div class="brand"><img class="logo" src="{LOGO_SRC}" alt="{APP_NAME[code]}"><div>'
-                    f'<div class="brand-name">{APP_NAME[code]}</div><div class="brand-tag">{t["tagline"]}</div>'
-                    f'</div></div><div class="intro">{t["intro"]}</div>', unsafe_allow_html=True)
+    st.markdown(hero_html(code, t), unsafe_allow_html=True)
 
     inputs_col, result_col = st.columns([1, 1.15], gap="medium")
     with inputs_col, st.container(key="inputs"):
-        st.markdown(f'<div class="section-label">{t["letters"]}</div>', unsafe_allow_html=True)
+        st.markdown(card_head(1, t["card_in"], code) + f'<div class="section-label">{t["letters"]}</div>',
+                    unsafe_allow_html=True)
         options = list(PLATE_LETTERS)
         if code == "ar":
             label = lambda ch: f"{ch}   ({ARABIC_TO_LATIN[ch]})"  # noqa: E731
@@ -443,7 +564,7 @@ def main() -> None:
         # the text box only sends its value on Enter or when it loses focus; tapping this button does
         # both on phones too, so nobody has to know about the Enter key
         st.button(t["go"], type="primary", width="stretch", key="go")
-        st.html(KEYPAD_JS, unsafe_allow_javascript=True)
+        st.html(PAGE_JS.replace("__LANG__", code), unsafe_allow_javascript=True)
         chips_slot = st.empty()
 
     plate, error = None, None
@@ -456,7 +577,8 @@ def main() -> None:
                 error = t["errors"]["letters"]
 
     with result_col, st.container(key="result"):
-        st.markdown(plate_html(letters, normalize_digits(digits) if digits else ""), unsafe_allow_html=True)
+        st.markdown(card_head(2, t["card_out"], code) + plate_html(letters, normalize_digits(digits) if digits else ""),
+                    unsafe_allow_html=True)
         if not digits:
             st.markdown(message("info", t["enter_digits"]), unsafe_allow_html=True)
         elif error:
@@ -474,7 +596,8 @@ def main() -> None:
     about = t["about_body"].format(n=bundle["n_plates"], err=m["test_median_pct_error"], r2=m["test_r2_log"],
                                    repo=REPO_URL)
     st.markdown(f'<div class="disclaimer">{t["disclaimer"]}</div>'
-                f'<details class="about"><summary>{t["about"]}</summary><div>{about}</div></details>',
+                f'<details class="about"><summary>{t["about"]}</summary><div>{about}</div></details>'
+                f'<div class="foot"><img src="{LOGO_SRC}" alt=""><span>{APP_NAME["ar"]} · {APP_NAME["en"]}</span></div>',
                 unsafe_allow_html=True)
 
 

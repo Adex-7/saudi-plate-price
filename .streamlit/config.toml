@@ -1,11 +1,21 @@
-# Black & Gold (light). The app's own light/dark toggle restyles everything with CSS variables;
-# these values color the few Streamlit details the CSS does not reach (focus rings, etc.)
-[theme]
-base = "light"
+# Black & Gold. No fixed base theme, so Streamlit follows the visitor's system setting (light or dark).
+# The app's own theme toggle restyles everything with CSS variables; these values color the few
+# Streamlit details the CSS does not reach (focus rings, etc.)
+[theme.light]
 primaryColor = "#8f6b10"
 backgroundColor = "#f7f5f0"
 secondaryBackgroundColor = "#f1ede3"
 textColor = "#1a1814"
+
+[theme.dark]
+primaryColor = "#d6a92e"
+backgroundColor = "#0c0c0b"
+secondaryBackgroundColor = "#1e1d1a"
+textColor = "#f1ede4"
+
+[client]
+# no Streamlit menu (three dots): the app has its own language and theme toggles
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

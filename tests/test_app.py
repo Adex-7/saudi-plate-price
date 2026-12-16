@@ -34,8 +34,13 @@ def test_starts_in_arabic_light_and_asks_for_digits():
     assert "msg-info" in page(at) and "msg-error" not in page(at)
 
 
+def test_theme_follows_the_system_by_default():
+    at = run_app()
+    assert at.session_state["theme"] == "auto"
+
+
 @pytest.mark.parametrize("lang, currency", [("العربية", "ريال"), ("English", "SAR")])
-@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("theme", ["auto", "light", "dark"])
 def test_estimate_in_both_languages_and_themes(lang, currency, theme):
     at = run_app("2282", lang=lang, theme=theme)
     assert not at.exception
